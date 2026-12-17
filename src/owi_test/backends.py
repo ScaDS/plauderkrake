@@ -145,6 +145,10 @@ def discover(backends: list[Backend]) -> list[Backend]:
         if models is None:
             continue
         backend.models = models
+        # filter out models with spaces in their names, because OpenWebUI does not support them
+        backend.models = [m for m in backend.models if " " not in str(m)]
         print(f"  {backend.name}: {len(models)} model(s)")
         available.append(backend)
+
+
     return available
