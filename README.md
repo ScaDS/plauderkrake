@@ -112,6 +112,34 @@ The backend file is applied on every start. For this, Open WebUI's persistent co
 | `--auth` | off | Enable login; only takes effect on a fresh data directory |
 | `--no-window` | off | Run only the server, no app window; use a browser |
 
+## Acknowledgements
+
+Plauderkrake builds on the following open source projects. Many thanks to their authors and contributors.
+
+### Runtime
+
+| Project | Used for | License |
+|---|---|---|
+| [Open WebUI](https://github.com/open-webui/open-webui) | Chat frontend and server | [Open WebUI License](https://github.com/open-webui/open-webui/blob/main/LICENSE) (BSD-3-Clause with an additional branding clause) |
+| [pywebview](https://github.com/r0x0r/pywebview) | App window | [BSD-3-Clause](https://github.com/r0x0r/pywebview/blob/master/LICENSE) |
+| [PyYAML](https://github.com/yaml/pyyaml) | Reading the backend configuration | [MIT](https://github.com/yaml/pyyaml/blob/main/LICENSE) |
+| [Requests](https://github.com/psf/requests) | Querying the backends for their models | [Apache-2.0](https://github.com/psf/requests/blob/main/LICENSE) |
+| [Python](https://www.python.org) | Runtime, bundled in the installers | [PSF License](https://docs.python.org/3/license.html) |
+| [Ollama](https://github.com/ollama/ollama) | Optional local LLM backend; started if installed | [MIT](https://github.com/ollama/ollama/blob/main/LICENSE) |
+
+On Linux, the installer additionally installs `pywebview[pyside6]`, which brings [QtPy](https://github.com/spyder-ide/qtpy) ([MIT](https://github.com/spyder-ide/qtpy/blob/master/LICENSE.txt)), [PySide6 / Qt for Python](https://doc.qt.io/qtforpython-6/) ([LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html)) and [Qt](https://www.qt.io) ([LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html)), and the CPU build of [PyTorch](https://github.com/pytorch/pytorch) ([BSD-3-Clause](https://github.com/pytorch/pytorch/blob/main/LICENSE)) as a dependency of Open WebUI.
+
+Open WebUI itself depends on many further open source packages, which are installed along with it; see [its dependency list](https://github.com/open-webui/open-webui/blob/main/pyproject.toml) for details.
+
+### Build
+
+| Project | Used for | License |
+|---|---|---|
+| [Hatchling](https://github.com/pypa/hatch) | Building the Python package | [MIT](https://github.com/pypa/hatch/blob/master/LICENSE.txt) |
+| [constructor](https://github.com/conda/constructor) | Building the installers | [BSD-3-Clause](https://github.com/conda/constructor/blob/main/LICENSE) |
+| [conda-forge](https://conda-forge.org) / [Miniforge](https://github.com/conda-forge/miniforge) | Python distribution in the installers and in CI | [BSD-3-Clause](https://github.com/conda-forge/miniforge/blob/main/LICENSE) |
+| [setup-miniconda](https://github.com/conda-incubator/setup-miniconda) | Setting up conda in GitHub Actions | [MIT](https://github.com/conda-incubator/setup-miniconda/blob/main/LICENSE.txt) |
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request. Note: Large parts of the code in this repository were vibe-coded using GitHub Copilot and Claude's Plugin in Visual Studio Code. When modifying code here, consider using a similar tool.

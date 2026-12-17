@@ -161,6 +161,9 @@ def run_in_window(serve, host: str, port: int) -> None:
 
     Closing the window ends the program, and with it the server.
     """
+    # On Linux the Qt backend should use PySide6 (LGPL), not PyQt (GPL),
+    # even if PyQt happens to be installed too.
+    os.environ.setdefault("QT_API", "pyside6")
     import webview
 
     # A wildcard bind address is reachable locally via the loopback address.
