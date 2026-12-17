@@ -3,7 +3,11 @@
 import argparse
 import json
 import os
+import threading
+import time
 from pathlib import Path
+
+import requests
 
 from owi_test.backends import DEFAULT_CONFIG_PATH, discover, load_config, resolve_backends
 
@@ -29,6 +33,11 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="Enable Open WebUI login (off by default for single-user local use). "
         "Only takes effect on a fresh data directory.",
+    )
+    parser.add_argument(
+        "--no-window",
+        action="store_true",
+        help="Only run the server, without opening an app window; use a browser instead.",
     )
     args = parser.parse_args(argv)
 
@@ -67,10 +76,57 @@ def main(argv: list[str] | None = None) -> None:
     os.environ["DATA_DIR"] = str(data_dir)
     os.environ["WEBUI_AUTH"] = "True" if args.auth else "False"
 
-    from open_webui import app as open_webui_app
+    from open_webui import serve
 
-    print(f"Open WebUI: http://{args.host}:{args.port}")
-    open_webui_app(["serve", "--host", args.host, "--port", str(args.port)])
+    if args.no_window:
+        print(f"Open WebUI: http://{args.host}:{args.port}")
+        serve(host=args.host, port=args.port)
+    else:
+        run_in_window(serve, args.host, args.port)
+
+
+def run_in_window(serve, host: str, port: int) -> None:
+    """Run the server in a background thread and show it in a native window.
+
+    Closing the window ends the program, and with it the server.
+    """
+    import webview
+
+    # A wildcard bind address is reachable locally via the loopback address.
+    local_host = "127.0.0.1" if host in ("0.0.0.0", "::", "") else host
+    url = f"http://{local_host}:{port}"
+
+    server = threading.Thread(target=serve, kwargs={"host": host, "port": port}, daemon=True)
+    server.start()
+
+    window = webview.create_window(
+        "owi-test", html=LOADING_HTML, width=1280, height=860, min_size=(600, 400)
+    )
+
+    def load_when_ready() -> None:
+        # Open WebUI needs a while to start (database migrations, imports).
+        while server.is_alive():
+            try:
+                if requests.get(f"{url}/health", timeout=2).ok:
+                    window.load_url(url)
+                    return
+            except requests.RequestException:
+                pass
+            time.sleep(0.5)
+        window.load_html("<h3 style='font-family:sans-serif'>Open WebUI failed to start; "
+                         "see the console output.</h3>")
+
+    # private_mode=False keeps cookies and local storage between starts, so
+    # Open WebUI's per-browser settings (theme, etc.) persist like in a browser.
+    webview.start(load_when_ready, private_mode=False)
+    # Leave without waiting for the server thread; the window is gone.
+    os._exit(0)
+
+
+LOADING_HTML = """<!DOCTYPE html>
+<html><body style="margin:0;height:100vh;display:flex;align-items:center;
+justify-content:center;font-family:sans-serif;color:#666;background:#fff">
+Starting Open WebUI&hellip;</body></html>"""
 
 
 if __name__ == "__main__":

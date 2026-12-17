@@ -12,6 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "Robert Haase" }]
 dependencies = [
     "open-webui",
+    "pywebview",
     "pyyaml",
     "requests",
 ]

@@ -21,7 +21,7 @@ pip install -e .
 owi-test
 ```
 
-Then open http://127.0.0.1:8080 in your browser.
+This opens Open WebUI in its own app window; closing the window stops `owi-test`. With `--no-window` only the server runs, and you open http://127.0.0.1:8080 in your browser instead.
 
 On startup `owi-test` reads the backend list, asks every backend for its models and makes the models of all reachable backends available in Open WebUI. Each model id gets a prefix derived from its backend's name (e.g. `tud-ai.`), and each model is tagged with the backend's name. Backends that are unreachable or lack an API key are skipped. A local Ollama that is installed but not running is started.
 
@@ -64,3 +64,4 @@ The backend file is applied on every start. For this, Open WebUI's persistent co
 | `--config` | `~/.owi-test.yml` | Backend list |
 | `--data-dir` | `~/.owi-test` | Where chats and settings are stored |
 | `--auth` | off | Enable login; only takes effect on a fresh data directory |
+| `--no-window` | off | Run only the server, no app window; use a browser |
