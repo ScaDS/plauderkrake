@@ -9,6 +9,20 @@ A local chat GUI: [Open WebUI](https://github.com/open-webui/open-webui) as the 
 
 ## Installation
 
+### Installers
+
+Every [release](../../releases) comes with installers that need no Python installation of your own:
+
+- **Windows:** `owi-test-<version>-Windows-x86_64.exe` adds `owi-test` to the Start Menu.
+- **macOS:** `owi-test-<version>-MacOSX-<arm64|x86_64>.pkg` creates `owi-test.app` and links it into `~/Applications`. The installer is not signed: right-click it and choose *Open*.
+- **Linux:** `bash owi-test-<version>-Linux-x86_64.sh` adds `owi-test` to the desktop's application menu.
+
+The installers download Open WebUI and its dependencies during installation, so they need an internet connection and take a few minutes. On Linux, environment variables holding API keys must be set in a file the desktop session reads (e.g. `~/.profile`) to reach owi-test when it is started from the menu.
+
+The installers are built by [.github/workflows/installers.yml](.github/workflows/installers.yml) whenever a release is published; the release tag (e.g. `v0.2.0`) becomes the installer version.
+
+### From source
+
 ```bash
 conda create -n owi-test python=3.11
 conda activate owi-test
