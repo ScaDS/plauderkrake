@@ -5,13 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "owi-test"
 version = "0.1.0"
-description = "Local chat GUI: Open WebUI frontend backed by a local Ollama installation."
+description = "Local chat GUI: Open WebUI frontend backed by configurable OpenAI-compatible LLM servers."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"  # Open WebUI supports 3.11 and 3.12
 license = { text = "MIT" }
 authors = [{ name = "Robert Haase" }]
 dependencies = [
     "open-webui",
+    "pyyaml",
     "requests",
 ]
 

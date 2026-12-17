@@ -1,11 +1,11 @@
 # owi-test
 
-A local chat GUI: [Open WebUI](https://github.com/open-webui/open-webui) as the frontend, a local [Ollama](https://ollama.com) installation as the LLM backend.
+A local chat GUI: [Open WebUI](https://github.com/open-webui/open-webui) as the frontend, any number of OpenAI-compatible LLM servers (a local [Ollama](https://ollama.com), university and research LLM services, ...) as backends.
 
 ## Requirements
 
 - Python 3.11 or 3.12 (Open WebUI does not support other versions)
-- Ollama installed and at least one model pulled, e.g. `ollama pull llama3.2`
+- At least one reachable backend, e.g. Ollama with a model pulled (`ollama pull llama3.2`), or an API key for one of the remote services
 
 ## Installation
 
@@ -21,14 +21,46 @@ pip install -e .
 owi-test
 ```
 
-Then open http://127.0.0.1:8080 in your browser. If Ollama is not running yet, `owi-test` starts it.
+Then open http://127.0.0.1:8080 in your browser.
 
-Options:
+On startup `owi-test` reads the backend list, asks every backend for its models and makes the models of all reachable backends available in Open WebUI. Each model id gets a prefix derived from its backend's name (e.g. `tud-ai.`), and each model is tagged with the backend's name. Backends that are unreachable or lack an API key are skipped. A local Ollama that is installed but not running is started.
+
+## Configuring backends
+
+The backends are listed in `~/.owi-test.yml` (another file can be given with `--config`). If that file does not exist, this default is used:
+
+```yaml
+- name: ollama
+  base_url: http://localhost:11434/v1
+  api_key: none
+- name: "TUD:AI"
+  base_url: https://llm.scads.ai/v1
+  api_key: "env:SCADSAI_API_KEY"
+- name: "Kiara (UL)"
+  base_url: https://kiara.sc.uni-leipzig.de/api
+  api_key: "env:KIARA_API_KEY"
+- name: "Blablador (Helmholtz)"
+  base_url: https://api.blablador.fz-juelich.de/v1/
+  api_key: "env:BLABLADOR_API_KEY"
+- name: "Academic Cloud (KISSKI/GWDG)"
+  base_url: https://chat-ai.academiccloud.de/v1
+  api_key: "env:KISSKI_API_KEY"
+```
+
+An `api_key` of the form `env:NAME` is read from the environment variable `NAME`, so keys need not be written into the file. To add a backend, copy the default into `~/.owi-test.yml` and extend it. You can retrieve API keys for the different services like explained on these pages:
+* [TUD:AI](https://llm.scads.ai/docs/usage/api/)
+* [Kiara]()
+* [Blablador](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/)
+* [Academic cloud](https://saia.gwdg.de/keys)
+
+The backend file is applied on every start. For this, Open WebUI's persistent configuration is switched off: settings changed in its admin panel last only until the next start. Chats, users and per-user settings are kept.
+
+## Options
 
 | Option | Default | Meaning |
 |---|---|---|
 | `--host` | `127.0.0.1` | Interface the web UI binds to |
 | `--port` | `8080` | Port of the web UI |
-| `--ollama-url` | `http://127.0.0.1:11434` | Ollama API URL (or env var `OLLAMA_BASE_URL`) |
+| `--config` | `~/.owi-test.yml` | Backend list |
 | `--data-dir` | `~/.owi-test` | Where chats and settings are stored |
 | `--auth` | off | Enable login; only takes effect on a fresh data directory |
