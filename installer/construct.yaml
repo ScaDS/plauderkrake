@@ -23,6 +23,7 @@ installer_type: all
 
 extra_files:
   - wheels/{{ environ.get("PLAUDERKRAKE_WHEEL", "") }}: wheels/{{ environ.get("PLAUDERKRAKE_WHEEL", "") }}
+  - start_menu.ps1: start_menu.ps1  # [win]
 
 post_install: post_install.bat      # [win]
 post_install: post_install_linux.sh # [linux]

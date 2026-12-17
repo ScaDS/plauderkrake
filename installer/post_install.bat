@@ -7,11 +7,6 @@ for %%W in ("%PREFIX%\wheels\plauderkrake-*.whl") do (
     if errorlevel 1 exit /b 1
 )
 
-rem The console window carries the log output; the shortcut starts it minimized.
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$s = (New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Programs') + '\Plauderkrake.lnk');" ^
-  "$s.TargetPath = '%PREFIX%\Scripts\plauderkrake.exe';" ^
-  "$s.IconLocation = '%PREFIX%\Lib\site-packages\plauderkrake\assets\icon.ico';" ^
-  "$s.WindowStyle = 7;" ^
-  "$s.Save()"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PREFIX%\start_menu.ps1" -Action create -Prefix "%PREFIX%"
+if errorlevel 1 exit /b 1
 exit /b 0
