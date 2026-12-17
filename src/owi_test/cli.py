@@ -1,11 +1,14 @@
 """Command line entry point: find the configured LLM backends, then start Open WebUI."""
 
 import argparse
+import importlib.abc
+import importlib.util
 import json
 import os
 import sys
 import threading
 import time
+from collections import Counter
 from pathlib import Path
 
 import requests
@@ -62,6 +65,8 @@ def main(argv: list[str] | None = None) -> None:
             "model_ids": backend.models,
         }
 
+    install_display_names(display_names(backends, configs))
+
     data_dir = Path(args.data_dir).expanduser()
     data_dir.mkdir(parents=True, exist_ok=True)
 
@@ -84,6 +89,71 @@ def main(argv: list[str] | None = None) -> None:
         serve(host=args.host, port=args.port)
     else:
         run_in_window(serve, args.host, args.port)
+
+
+def display_names(backends: list, configs: dict) -> dict[str, str]:
+    """Map Open WebUI model ids ("prefix.vendor/model") to short names ("prefix:model").
+
+    Where two models of a backend would get the same short name, both keep
+    their full model id after the prefix.
+    """
+    names = {}
+    for idx, backend in enumerate(backends):
+        prefix = configs[str(idx)]["prefix_id"]
+        short = {m: m.rsplit("/", 1)[-1] for m in backend.models}
+        counts = Counter(short.values())
+        for model in backend.models:
+            label = short[model] if counts[short[model]] == 1 else model
+            names[f"{prefix}.{model}"] = f"{prefix}:{label}"
+    return names
+
+
+def install_display_names(names: dict[str, str]) -> None:
+    """Make Open WebUI show `names` instead of the model ids.
+
+    Open WebUI has no setting for this, so its function that collects the
+    model lists of the backends gets wrapped. The wrapping happens when Open
+    WebUI imports that module itself: importing it earlier would read its
+    environment before `serve()` has set the secret key. Only the display
+    name changes; model ids, and with them chats and settings, stay the same.
+    """
+    module_name = "open_webui.routers.openai"
+
+    def patch(module) -> None:
+        original = getattr(module, "get_all_models_responses", None)
+        if original is None:
+            print("Model names: not shortened (unsupported Open WebUI version)")
+            return
+
+        async def get_all_models_responses(*args, **kwargs):
+            responses = await original(*args, **kwargs)
+            for response in responses:
+                items = response if isinstance(response, list) else (response or {}).get("data")
+                for model in items if isinstance(items, list) else []:
+                    if isinstance(model, dict) and model.get("id") in names:
+                        model["name"] = names[model["id"]]
+            return responses
+
+        module.get_all_models_responses = get_all_models_responses
+
+    class Finder(importlib.abc.MetaPathFinder):
+        def find_spec(self, fullname, path, target=None):
+            if fullname != module_name:
+                return None
+            sys.meta_path.remove(self)
+            spec = importlib.util.find_spec(fullname)
+            if spec is None or spec.loader is None:
+                return spec
+            exec_module = spec.loader.exec_module
+
+            def exec_and_patch(module):
+                exec_module(module)
+                patch(module)
+
+            spec.loader.exec_module = exec_and_patch
+            return spec
+
+    sys.meta_path.insert(0, Finder())
 
 
 def run_in_window(serve, host: str, port: int) -> None:

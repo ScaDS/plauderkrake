@@ -37,7 +37,7 @@ owi-test
 
 This opens Open WebUI in its own app window; closing the window stops `owi-test`. With `--no-window` only the server runs, and you open http://127.0.0.1:8080 in your browser instead.
 
-On startup `owi-test` reads the backend list, asks every backend for its models and makes the models of all reachable backends available in Open WebUI. Each model id gets a prefix derived from its backend's name (e.g. `tud-ai.`), and each model is tagged with the backend's name. Backends that are unreachable or lack an API key are skipped. A local Ollama that is installed but not running is started.
+On startup `owi-test` reads the backend list, asks every backend for its models and makes the models of all reachable backends available in Open WebUI. Each model id gets a prefix derived from its backend's name (e.g. `tud-ai.`), and each model is tagged with the backend's name. In the model list, models are shown with a short name: the prefix and the last part of the model id, e.g. `tud-ai:gemma-3-27b-it` for `tud-ai.google/gemma-3-27b-it`. If two models of a backend would get the same short name, both are shown with their full id, e.g. `tud-ai:meta/llama`. Backends that are unreachable or lack an API key are skipped. A local Ollama that is installed but not running is started.
 
 When starting owi-test for the first time, you may see many available models. To shrink this list, it is recommended to go to `Settings -> Models`, disable all models (bottom top right) and then select a small list of models / providers you want to keep using. Also review this list from time to time in case new models are published. 
 
