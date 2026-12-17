@@ -2,6 +2,10 @@
 
 A local chat GUI: [Open WebUI](https://github.com/open-webui/open-webui) as the frontend, any number of OpenAI-compatible LLM servers (a local [Ollama](https://ollama.com), university and research LLM services, ...) as backends.
 
+![](docs/images/teaser.png)
+
+Note: This is academic research software for demonstration purposes. Do not use it in a productive environment.
+
 ## Requirements
 
 - Python 3.11 or 3.12 (Open WebUI does not support other versions)
@@ -107,3 +111,7 @@ The backend file is applied on every start. For this, Open WebUI's persistent co
 | `--data-dir` | `~/.plauderkrake` | Where chats and settings are stored |
 | `--auth` | off | Enable login; only takes effect on a fresh data directory |
 | `--no-window` | off | Run only the server, no app window; use a browser |
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request. Note: Large parts of the code in this repository were vibe-coded using GitHub Copilot and Claude's Plugin in Visual Studio Code. When modifying code here, consider using a similar tool.
