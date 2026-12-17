@@ -25,6 +25,8 @@ This opens Open WebUI in its own app window; closing the window stops `owi-test`
 
 On startup `owi-test` reads the backend list, asks every backend for its models and makes the models of all reachable backends available in Open WebUI. Each model id gets a prefix derived from its backend's name (e.g. `tud-ai.`), and each model is tagged with the backend's name. Backends that are unreachable or lack an API key are skipped. A local Ollama that is installed but not running is started.
 
+When starting owi-test for the first time, you may see many available models. To shrink this list, it is recommended to go to `Settings -> Models`, disable all models (bottom top right) and then select a small list of models / providers you want to keep using. Also review this list from time to time in case new models are published. 
+
 ## Configuring backends
 
 The backends are listed in `~/.owi-test.yml` (another file can be given with `--config`). If that file does not exist, it is created on the first start with this content:
@@ -57,7 +59,7 @@ An `api_key` of the form `env:NAME` is read from the environment variable `NAME`
 
 ### Commercial providers
 
-OpenAI, Google Gemini and Anthropic Claude also offer OpenAI-compatible interfaces. They are not part of the default list; to use them, add these entries to your `~/.owi-test.yml`:
+OpenAI, Google Gemini and OpenRouter also offer OpenAI-compatible interfaces. They are not part of the default list; to use them, add these entries to your `~/.owi-test.yml`:
 
 ```yaml
 - name: OpenAI
@@ -66,12 +68,16 @@ OpenAI, Google Gemini and Anthropic Claude also offer OpenAI-compatible interfac
 - name: Gemini
   base_url: https://generativelanguage.googleapis.com/v1beta/openai
   api_key: "env:GEMINI_API_KEY"
+- name: OpenRouter
+  base_url: https://openrouter.ai/api/v1
+  api_key: "env:OPENROUTER_API_KEY"
 ```
 
 API keys for these services can be created here:
 * [OpenAI](https://platform.openai.com/api-keys)
 * [Gemini](https://aistudio.google.com/apikey)
 * [Anthropic](https://console.anthropic.com/settings/keys)
+* [OpenRouter](https://openrouter.ai/settings/keys)
 
 Note that these services are billed per use, and that Anthropic's OpenAI-compatible interface is intended for testing and comparison; it does not support every Claude feature.
 
