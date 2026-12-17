@@ -45,6 +45,8 @@ On startup `plauderkrake` reads the backend list, asks every backend for its mod
 
 When starting plauderkrake for the first time, you may see many available models. To shrink this list, it is recommended to go to `Settings -> Models`, disable all models (bottom top right) and then select a small list of models / providers you want to keep using. Also review this list from time to time in case new models are published. 
 
+![](docs/images/config_models.png)
+
 ## Configuring backends
 
 The backends are listed in `~/.plauderkrake.yml` (another file can be given with `--config`). If that file does not exist, it is created on the first start with this content:
