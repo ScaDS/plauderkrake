@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import sys
 import threading
 import time
 from pathlib import Path
@@ -118,10 +119,18 @@ def run_in_window(serve, host: str, port: int) -> None:
 
     # private_mode=False keeps cookies and local storage between starts, so
     # Open WebUI's per-browser settings (theme, etc.) persist like in a browser.
-    webview.start(load_when_ready, private_mode=False)
+    if sys.platform == "win32":
+        # Without an own app id, Windows groups the window under python.exe
+        # and shows Python's icon in the taskbar instead of the window's.
+        import ctypes
+
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("owi-test")
+    webview.start(load_when_ready, private_mode=False, icon=str(ICON_PATH))
     # Leave without waiting for the server thread; the window is gone.
     os._exit(0)
 
+
+ICON_PATH = Path(__file__).parent / "assets" / "icon.ico"
 
 LOADING_HTML = """<!DOCTYPE html>
 <html><body style="margin:0;height:100vh;display:flex;align-items:center;

@@ -53,6 +53,29 @@ An `api_key` of the form `env:NAME` is read from the environment variable `NAME`
 * [Blablador](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/)
 * [Academic cloud](https://saia.gwdg.de/keys)
 
+### Commercial providers
+
+OpenAI, Google Gemini and Anthropic Claude also offer OpenAI-compatible interfaces. They are not part of the default list; to use them, add these entries to your `~/.owi-test.yml`:
+
+```yaml
+- name: OpenAI
+  base_url: https://api.openai.com/v1
+  api_key: "env:OPENAI_API_KEY"
+- name: Gemini
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai
+  api_key: "env:GEMINI_API_KEY"
+- name: Claude
+  base_url: https://api.anthropic.com/v1
+  api_key: "env:ANTHROPIC_API_KEY"
+```
+
+API keys for these services can be created here:
+* [OpenAI](https://platform.openai.com/api-keys)
+* [Gemini](https://aistudio.google.com/apikey)
+* [Anthropic](https://console.anthropic.com/settings/keys)
+
+Note that these services are billed per use, and that Anthropic's OpenAI-compatible interface is intended for testing and comparison; it does not support every Claude feature.
+
 The backend file is applied on every start. For this, Open WebUI's persistent configuration is switched off: settings changed in its admin panel last only until the next start. Chats, users and per-user settings are kept.
 
 ## Options
