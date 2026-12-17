@@ -49,7 +49,7 @@ The backends are listed in `~/.owi-test.yml` (another file can be given with `--
 
 An `api_key` of the form `env:NAME` is read from the environment variable `NAME`, so keys need not be written into the file. To add a backend, copy the default into `~/.owi-test.yml` and extend it. You can retrieve API keys for the different services like explained on these pages:
 * [TUD:AI](https://llm.scads.ai/docs/usage/api/)
-* [Kiara]()
+* [Kiara](https://kiara.sc.uni-leipzig.de/) (-> Settings -> Account -> API Key)
 * [Blablador](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/)
 * [Academic cloud](https://saia.gwdg.de/keys)
 
