@@ -14,9 +14,15 @@ from urllib.parse import urlparse
 import requests
 import yaml
 
+from owi_test import __version__
+
 DEFAULT_CONFIG_PATH = Path.home() / ".owi-test.yml"
 
-DEFAULT_CONFIG = """\
+# `version` records which owi-test wrote the file, so files written by older
+# versions can be recognized later (e.g. when the default backends change).
+DEFAULT_CONFIG = f"""\
+version: "{__version__}"
+backends:
 - name: ollama
   base_url: http://localhost:11434/v1
   api_key: none
@@ -52,15 +58,22 @@ class Backend:
 
 
 def load_config(path: Path) -> list[dict]:
-    """Read the backend list from `path`, or fall back to the built-in default."""
+    """Read the backend list from `path`; if it does not exist, write the default there first."""
     if path.is_file():
         print(f"Backends: {path}")
         text = path.read_text(encoding="utf-8")
     else:
-        print(f"Backends: built-in default ({path} not found)")
         text = DEFAULT_CONFIG
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            print(f"Backends: {path} (created with the defaults)")
+        except OSError as error:
+            print(f"Backends: built-in default (could not write {path}: {error})")
 
-    entries = yaml.safe_load(text) or []
+    data = yaml.safe_load(text) or []
+    # Files without a version field are a plain list of backends.
+    entries = (data.get("backends") or []) if isinstance(data, dict) else data
     if not isinstance(entries, list):
         sys.exit(f"{path}: expected a list of backends.")
     return entries

@@ -27,9 +27,11 @@ On startup `owi-test` reads the backend list, asks every backend for its models 
 
 ## Configuring backends
 
-The backends are listed in `~/.owi-test.yml` (another file can be given with `--config`). If that file does not exist, this default is used:
+The backends are listed in `~/.owi-test.yml` (another file can be given with `--config`). If that file does not exist, it is created on the first start with this content:
 
 ```yaml
+version: "0.1.0"
+backends:
 - name: ollama
   base_url: http://localhost:11434/v1
   api_key: none
@@ -47,7 +49,7 @@ The backends are listed in `~/.owi-test.yml` (another file can be given with `--
   api_key: "env:KISSKI_API_KEY"
 ```
 
-An `api_key` of the form `env:NAME` is read from the environment variable `NAME`, so keys need not be written into the file. To add a backend, copy the default into `~/.owi-test.yml` and extend it. You can retrieve API keys for the different services like explained on these pages:
+An `api_key` of the form `env:NAME` is read from the environment variable `NAME`, so keys need not be written into the file. To add a backend, add an entry to the `backends` list. `version` is the owi-test version that wrote the file, so files written by older versions can be recognized later; a file that is just a list of backends, without `version`, is still read. You can retrieve API keys for the different services like explained on these pages:
 * [TUD:AI](https://llm.scads.ai/docs/usage/api/)
 * [Kiara](https://kiara.sc.uni-leipzig.de/) (-> Settings -> Account -> API Key)
 * [Blablador](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/)
@@ -64,9 +66,6 @@ OpenAI, Google Gemini and Anthropic Claude also offer OpenAI-compatible interfac
 - name: Gemini
   base_url: https://generativelanguage.googleapis.com/v1beta/openai
   api_key: "env:GEMINI_API_KEY"
-- name: Claude
-  base_url: https://api.anthropic.com/v1
-  api_key: "env:ANTHROPIC_API_KEY"
 ```
 
 API keys for these services can be created here:
