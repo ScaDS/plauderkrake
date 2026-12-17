@@ -1,17 +1,17 @@
 # Recipe for conda's `constructor`, which builds the installers:
 # .exe on Windows, .sh on Linux, .sh and .pkg on macOS.
 #
-# The installers contain Python and the owi-test wheel. Open WebUI and the other
+# The installers contain Python and the plauderkrake wheel. Open WebUI and the other
 # dependencies (several hundred MB, including torch) are installed by pip from
 # PyPI in the post-install step, so installing needs an internet connection.
 #
 # Built by .github/workflows/installers.yml, which sets these variables:
-#   OWI_TEST_VERSION  version shown by the installer, e.g. 0.1.0
-#   OWI_TEST_WHEEL    file name of the wheel in installer/wheels/
+#   PLAUDERKRAKE_VERSION  version shown by the installer, e.g. 0.1.0
+#   PLAUDERKRAKE_WHEEL    file name of the wheel in installer/wheels/
 
-name: owi-test
-version: {{ environ.get("OWI_TEST_VERSION", "0.1.0") }}
-company: owi-test
+name: Plauderkrake
+version: {{ environ.get("PLAUDERKRAKE_VERSION", "0.1.0") }}
+company: Plauderkrake
 
 channels:
   - conda-forge
@@ -22,14 +22,14 @@ specs:
 installer_type: all
 
 extra_files:
-  - wheels/{{ environ.get("OWI_TEST_WHEEL", "") }}: wheels/{{ environ.get("OWI_TEST_WHEEL", "") }}
+  - wheels/{{ environ.get("PLAUDERKRAKE_WHEEL", "") }}: wheels/{{ environ.get("PLAUDERKRAKE_WHEEL", "") }}
 
 post_install: post_install.bat      # [win]
 post_install: post_install_linux.sh # [linux]
 post_install: post_install_osx.sh   # [osx]
 pre_uninstall: pre_uninstall.bat    # [win]
 
-# owi-test is an application, not a Python distribution: leave the user's
+# Plauderkrake is an application, not a Python distribution: leave the user's
 # shell, PATH and registered Python versions alone.
 initialize_conda: false
 initialize_by_default: false

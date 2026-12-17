@@ -14,11 +14,11 @@ from urllib.parse import urlparse
 import requests
 import yaml
 
-from owi_test import __version__
+from plauderkrake import __version__
 
-DEFAULT_CONFIG_PATH = Path.home() / ".owi-test.yml"
+DEFAULT_CONFIG_PATH = Path.home() / ".plauderkrake.yml"
 
-# `version` records which owi-test wrote the file, so files written by older
+# `version` records which plauderkrake wrote the file, so files written by older
 # versions can be recognized later (e.g. when the default backends change).
 DEFAULT_CONFIG = f"""\
 version: "{__version__}"

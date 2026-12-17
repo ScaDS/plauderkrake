@@ -1,4 +1,4 @@
-from owi_test.cli import main
+from plauderkrake.cli import main
 
 if __name__ == "__main__":
     main()

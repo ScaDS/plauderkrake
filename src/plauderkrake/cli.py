@@ -13,12 +13,12 @@ from pathlib import Path
 
 import requests
 
-from owi_test.backends import DEFAULT_CONFIG_PATH, discover, load_config, resolve_backends
+from plauderkrake.backends import DEFAULT_CONFIG_PATH, discover, load_config, resolve_backends
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        prog="owi-test", description="Open WebUI with configurable OpenAI-compatible backends."
+        prog="plauderkrake", description="Open WebUI with configurable OpenAI-compatible backends."
     )
     parser.add_argument("--host", default="127.0.0.1", help="Interface to bind the web UI to.")
     parser.add_argument("--port", type=int, default=8080, help="Port of the web UI.")
@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument(
         "--data-dir",
-        default=str(Path.home() / ".owi-test"),
+        default=str(Path.home() / ".plauderkrake"),
         help="Where Open WebUI stores chats, users and settings.",
     )
     parser.add_argument(
@@ -171,7 +171,7 @@ def run_in_window(serve, host: str, port: int) -> None:
     server.start()
 
     window = webview.create_window(
-        "owi-test", html=LOADING_HTML, width=1280, height=860, min_size=(600, 400)
+        "Plauderkrake", html=LOADING_HTML, width=1280, height=860, min_size=(600, 400)
     )
 
     def load_when_ready() -> None:
@@ -194,7 +194,7 @@ def run_in_window(serve, host: str, port: int) -> None:
         # and shows Python's icon in the taskbar instead of the window's.
         import ctypes
 
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("owi-test")
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("plauderkrake")
     webview.start(load_when_ready, private_mode=False, icon=str(ICON_PATH))
     # Leave without waiting for the server thread; the window is gone.
     os._exit(0)

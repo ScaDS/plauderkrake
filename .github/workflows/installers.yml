@@ -44,8 +44,8 @@ jobs:
       - name: Build the wheel
         run: |
           python -m build --wheel --outdir installer/wheels
-          wheel=$(cd installer/wheels && ls owi_test-*.whl | head -n 1)
-          echo "OWI_TEST_WHEEL=$wheel" >> "$GITHUB_ENV"
+          wheel=$(cd installer/wheels && ls plauderkrake-*.whl | head -n 1)
+          echo "PLAUDERKRAKE_WHEEL=$wheel" >> "$GITHUB_ENV"
 
       - name: Determine the version
         run: |
@@ -55,7 +55,7 @@ jobs:
           else
             version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
           fi
-          echo "OWI_TEST_VERSION=$version" >> "$GITHUB_ENV"
+          echo "PLAUDERKRAKE_VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Build the installers
         run: constructor installer --output-dir dist

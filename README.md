@@ -1,4 +1,4 @@
-# owi-test
+# Plauderkrake
 
 A local chat GUI: [Open WebUI](https://github.com/open-webui/open-webui) as the frontend, any number of OpenAI-compatible LLM servers (a local [Ollama](https://ollama.com), university and research LLM services, ...) as backends.
 
@@ -13,37 +13,37 @@ A local chat GUI: [Open WebUI](https://github.com/open-webui/open-webui) as the 
 
 Every [release](../../releases) comes with installers that need no Python installation of your own:
 
-- **Windows:** `owi-test-<version>-Windows-x86_64.exe` adds `owi-test` to the Start Menu.
-- **macOS:** `owi-test-<version>-MacOSX-<arm64|x86_64>.pkg` creates `owi-test.app` and links it into `~/Applications`. The installer is not signed: right-click it and choose *Open*.
-- **Linux:** `bash owi-test-<version>-Linux-x86_64.sh` adds `owi-test` to the desktop's application menu.
+- **Windows:** `Plauderkrake-<version>-Windows-x86_64.exe` adds `Plauderkrake` to the Start Menu.
+- **macOS:** `Plauderkrake-<version>-MacOSX-<arm64|x86_64>.pkg` creates `Plauderkrake.app` and links it into `~/Applications`. The installer is not signed: right-click it and choose *Open*.
+- **Linux:** `bash Plauderkrake-<version>-Linux-x86_64.sh` adds `Plauderkrake` to the desktop's application menu.
 
-The installers download Open WebUI and its dependencies during installation, so they need an internet connection and take a few minutes. On Linux, environment variables holding API keys must be set in a file the desktop session reads (e.g. `~/.profile`) to reach owi-test when it is started from the menu.
+The installers download Open WebUI and its dependencies during installation, so they need an internet connection and take a few minutes. On Linux, environment variables holding API keys must be set in a file the desktop session reads (e.g. `~/.profile`) to reach plauderkrake when it is started from the menu.
 
 The installers are built by [.github/workflows/installers.yml](.github/workflows/installers.yml) whenever a release is published; the release tag (e.g. `v0.2.0`) becomes the installer version.
 
 ### From source
 
 ```bash
-conda create -n owi-test python=3.11
-conda activate owi-test
+conda create -n plauderkrake python=3.11
+conda activate plauderkrake
 pip install -e .
 ```
 
 ## Usage
 
 ```bash
-owi-test
+plauderkrake
 ```
 
-This opens Open WebUI in its own app window; closing the window stops `owi-test`. With `--no-window` only the server runs, and you open http://127.0.0.1:8080 in your browser instead.
+This opens Open WebUI in its own app window; closing the window stops `plauderkrake`. With `--no-window` only the server runs, and you open http://127.0.0.1:8080 in your browser instead.
 
-On startup `owi-test` reads the backend list, asks every backend for its models and makes the models of all reachable backends available in Open WebUI. Each model id gets a prefix derived from its backend's name (e.g. `tud-ai.`), and each model is tagged with the backend's name. In the model list, models are shown with a short name: the prefix and the last part of the model id, e.g. `tud-ai:gemma-3-27b-it` for `tud-ai.google/gemma-3-27b-it`. If two models of a backend would get the same short name, both are shown with their full id, e.g. `tud-ai:meta/llama`. Backends that are unreachable or lack an API key are skipped. A local Ollama that is installed but not running is started.
+On startup `plauderkrake` reads the backend list, asks every backend for its models and makes the models of all reachable backends available in Open WebUI. Each model id gets a prefix derived from its backend's name (e.g. `tud-ai.`), and each model is tagged with the backend's name. In the model list, models are shown with a short name: the prefix and the last part of the model id, e.g. `tud-ai:gemma-3-27b-it` for `tud-ai.google/gemma-3-27b-it`. If two models of a backend would get the same short name, both are shown with their full id, e.g. `tud-ai:meta/llama`. Backends that are unreachable or lack an API key are skipped. A local Ollama that is installed but not running is started.
 
-When starting owi-test for the first time, you may see many available models. To shrink this list, it is recommended to go to `Settings -> Models`, disable all models (bottom top right) and then select a small list of models / providers you want to keep using. Also review this list from time to time in case new models are published. 
+When starting plauderkrake for the first time, you may see many available models. To shrink this list, it is recommended to go to `Settings -> Models`, disable all models (bottom top right) and then select a small list of models / providers you want to keep using. Also review this list from time to time in case new models are published. 
 
 ## Configuring backends
 
-The backends are listed in `~/.owi-test.yml` (another file can be given with `--config`). If that file does not exist, it is created on the first start with this content:
+The backends are listed in `~/.plauderkrake.yml` (another file can be given with `--config`). If that file does not exist, it is created on the first start with this content:
 
 ```yaml
 version: "0.1.0"
@@ -65,7 +65,7 @@ backends:
   api_key: "env:KISSKI_API_KEY"
 ```
 
-An `api_key` of the form `env:NAME` is read from the environment variable `NAME`, so keys need not be written into the file. To add a backend, add an entry to the `backends` list. `version` is the owi-test version that wrote the file, so files written by older versions can be recognized later; a file that is just a list of backends, without `version`, is still read. You can retrieve API keys for the different services like explained on these pages:
+An `api_key` of the form `env:NAME` is read from the environment variable `NAME`, so keys need not be written into the file. To add a backend, add an entry to the `backends` list. `version` is the plauderkrake version that wrote the file, so files written by older versions can be recognized later; a file that is just a list of backends, without `version`, is still read. You can retrieve API keys for the different services like explained on these pages:
 * [TUD:AI](https://llm.scads.ai/docs/usage/api/)
 * [Kiara](https://kiara.sc.uni-leipzig.de/) (-> Settings -> Account -> API Key)
 * [Blablador](https://sdlaml.pages.jsc.fz-juelich.de/ai/guides/blablador_api_access/)
@@ -73,7 +73,7 @@ An `api_key` of the form `env:NAME` is read from the environment variable `NAME`
 
 ### Commercial providers
 
-OpenAI, Google Gemini and OpenRouter also offer OpenAI-compatible interfaces. They are not part of the default list; to use them, add these entries to your `~/.owi-test.yml`:
+OpenAI, Google Gemini and OpenRouter also offer OpenAI-compatible interfaces. They are not part of the default list; to use them, add these entries to your `~/.plauderkrake.yml`:
 
 ```yaml
 - name: OpenAI
@@ -103,7 +103,7 @@ The backend file is applied on every start. For this, Open WebUI's persistent co
 |---|---|---|
 | `--host` | `127.0.0.1` | Interface the web UI binds to |
 | `--port` | `8080` | Port of the web UI |
-| `--config` | `~/.owi-test.yml` | Backend list |
-| `--data-dir` | `~/.owi-test` | Where chats and settings are stored |
+| `--config` | `~/.plauderkrake.yml` | Backend list |
+| `--data-dir` | `~/.plauderkrake` | Where chats and settings are stored |
 | `--auth` | off | Enable login; only takes effect on a fresh data directory |
 | `--no-window` | off | Run only the server, no app window; use a browser |

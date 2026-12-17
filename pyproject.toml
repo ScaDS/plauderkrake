@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "owi-test"
+name = "plauderkrake"
 version = "0.1.0"
 description = "Local chat GUI: Open WebUI frontend backed by configurable OpenAI-compatible LLM servers."
 readme = "README.md"
@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.scripts]
-owi-test = "owi_test.cli:main"
+plauderkrake = "plauderkrake.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/owi_test"]
+packages = ["src/plauderkrake"]
